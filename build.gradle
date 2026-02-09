@@ -20,6 +20,7 @@ repositories {
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webservices'
+	implementation 'org.springframework.boot:spring-boot-starter-aop'
 
 	implementation 'org.kie:kie-ci:10.1.0'
 	implementation 'org.kie:kie-dmn-core:10.1.0'

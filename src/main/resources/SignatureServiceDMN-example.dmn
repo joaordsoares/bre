@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="https://gls-group.eu/dmn/SignatureServiceDMN_DE" id="SignatureServiceDMN_DE" name="SignatureServiceDMN_DE">
+  <description>Signature Service for Germany</description>
+  <decision name="SignatureReason" id="DE_SignatureService_SignatureReason_DMN">
+    <variable name="SignatureReason" id="_FECA4521-6F62-432C-9DB2-25F3E832519C" typeRef="string" />
+    <informationRequirement id="_4B106E2D-15B8-4CD2-BE29-AF3F419912D6">
+      <requiredInput href="#_BD728179-4F91-4C86-BBDE-E45444FA47DD" />
+    </informationRequirement>
+    <informationRequirement id="_3CDDFCDC-F991-4ADE-B9FA-EF7646B95377">
+      <requiredInput href="#_A5ED97D3-FEDB-4222-9BEE-9349B6E4D405" />
+    </informationRequirement>
+    <informationRequirement id="_1F9CDADD-63AD-453A-B07B-A218B1B621C4">
+      <requiredInput href="#_946B4FAA-EEEA-42A2-8754-A1022CC4E2D8" />
+    </informationRequirement>
+    <informationRequirement id="_3D2B6EB7-540D-4EE8-AB38-D359B55D294E">
+      <requiredInput href="#_4208769D-C431-4126-BA9B-70C8FC55F450" />
+    </informationRequirement>
+    <decisionTable id="_C4F26A18-5B15-46D5-8295-E5D10FDFCF3F" typeRef="string" hitPolicy="FIRST" label="SignatureReason">
+      <input id="_8284B929-0C71-427C-944C-5EE0E59DFD02">
+        <inputExpression id="_F1C8C2E2-0054-4041-B7DC-9C20979B5252" typeRef="string">
+          <text>SignatureShipper</text>
+        </inputExpression>
+      </input>
+      <input id="_5A8D432F-E18C-4E23-BFA3-F6D0CD60D277">
+        <inputExpression id="_E5CA6020-5A54-42BB-BA8B-7A6275899BFC" typeRef="string">
+          <text>Product</text>
+        </inputExpression>
+      </input>
+      <input id="_2876A397-062D-4E66-BF75-EDD413518AFF">
+        <inputExpression id="_F293EAA2-9C4F-4398-A13B-F89F3E37953C" typeRef="Any">
+          <text>Services</text>
+        </inputExpression>
+      </input>
+      <input id="_3DE7A425-844E-4CF4-AAF6-36AE6126B487">
+        <inputExpression id="_83F68398-30FC-4D1E-A938-1342D24BE4FD" typeRef="Any">
+          <text>Attributes</text>
+        </inputExpression>
+      </input>
+      <output id="_B5344C8E-13AB-4592-BCAB-85CE5038D354" />
+      <annotation name="Annotations" />
+      <rule id="_41EE0355-B0AF-4C5C-AF31-1A04D6A1D3A1">
+        <inputEntry id="_575FCC73-EA5D-4372-B8E6-C7328330466C">
+          <text>string length(?) &gt; 0</text>
+        </inputEntry>
+        <inputEntry id="_C5357373-A7C0-4CB0-9071-7C45E7EC1F44">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_E64ADE65-FF66-4BAC-8BBC-FD61E3A5CB25">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_F203EAB2-20F3-47E8-A06D-4857EA66257C">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_E600E527-3EB7-4D5F-99F1-6BC3FD8BA512">
+          <text>&quot;E&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>indicator E for the special Shippers List</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_84067D30-2F88-44C1-9526-845092226E6C">
+        <inputEntry id="_F70F8264-34C4-4C1F-BE8B-BE6D6167CD00">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_0E443848-927A-47D9-BB58-B12ABA715BA6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_19E9B349-6224-48D7-9B8B-CF7BB60E0AD4">
+          <text>list contains(?, &quot;SignatureService&quot;)</text>
+        </inputEntry>
+        <inputEntry id="_9EC2F9BE-A9DD-405C-86CF-AD7BB84A03C4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_7B00864A-9661-4D1B-BA51-715B341E0E9B">
+          <text>&quot;Y&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>indicator Y for the special service SignatureService</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_8150986A-79D1-48AE-9D43-5D2FFC103593">
+        <inputEntry id="_35925662-F903-4BB0-99FD-3EE5BE1BEBD8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_C542F68F-2F40-45C9-8C1B-47B2B90198D9">
+          <text>&quot;Pharma&quot;, 
+&quot;PharmaPlus&quot;, 
+&quot;EuroBusinessParcel&quot;, 
+&quot;EuroBusinessSmallParcel&quot;, 
+&quot;ExpressParcel&quot;, 
+&quot;EuroExpressParcel&quot;, 
+&quot;GlobalBusinessParcel&quot;, 
+&quot;GlobalExpressParcel&quot;</text>
+        </inputEntry>
+        <inputEntry id="_807004F0-FFB2-499A-98D7-BFF396F139EA">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_E3C4FBDB-E0F1-4FEE-8D0D-485EB943369F">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_11608765-52A0-478E-932A-12BFF08EFCC7">
+          <text>&quot;P&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>indicator P for the Products</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_7B6912C0-6930-45A1-BEF5-915ABBF4433A">
+        <inputEntry id="_3DFDE783-411F-43A9-B717-D898EF0EC1AC">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_466752C3-6F87-4C53-90A5-7081A12AD954">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_94AEE323-F1B4-49F2-9E89-6DA763FC6DC2">
+          <text>list contains(?, &quot;AddOnLiabilityService&quot;) or 
+list contains(?, &quot;AddresseeOnlyService&quot;) or 
+list contains(?, &quot;HazardousGoodsService&quot;) or 
+list contains(?, &quot;ShopDeliveryService&quot;) or 
+list contains(?, &quot;EasyStart&quot;) or 
+list contains(?, &quot;LimitedQuantities&quot;) or 
+list contains(?, &quot;ParcelShop&quot;)</text>
+        </inputEntry>
+        <inputEntry id="_42FAFD9B-C5C1-48A8-909F-247DCF17222C">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_856FB2CF-74B2-4CE3-990A-AB949B99F94B">
+          <text>&quot;S&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>indicator S for the Services</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_F38D4B3E-4B8E-4EB9-AAEA-51374EF6807E">
+        <inputEntry id="_FF4B8955-7E59-4D83-8C11-0B45A45486B7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_4D2BBF4C-F054-460C-B1FD-F9A69CDEC435">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_A605EDEA-4284-4E6E-9672-49ECC058031B">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_59226858-81E7-426E-A9C6-E96BEBC89AAC">
+          <text>list contains(?, &quot;HLR&quot;)</text>
+        </inputEntry>
+        <outputEntry id="_928A99AB-50E9-4B64-B2EC-58BF75230699">
+          <text>&quot;H&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>indicator H</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_7A312199-87EB-492B-BAF3-B90D39C90603">
+        <inputEntry id="_5368B855-44FC-46EB-AA74-0FE8FCA625A8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_0B0721BB-CD7F-4944-B58E-A8B4BBCE2056">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_0113D8B4-8287-4FBE-9ED1-E1B730EF4E4D">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_3B72045C-63F5-4979-9758-4DF542EEBB9F">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_89E63E06-CCE3-4AD5-8A93-B407FEC00E65">
+          <text>&quot;N&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>indicator N which means No</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData name="Product" id="_946B4FAA-EEEA-42A2-8754-A1022CC4E2D8">
+    <variable name="Product" id="_25B71D97-91B0-4261-A12D-50CE519BC6F5" typeRef="string" />
+  </inputData>
+  <inputData name="Services" id="_A5ED97D3-FEDB-4222-9BEE-9349B6E4D405">
+    <variable name="Services" id="_8A64C434-8335-4421-B6FA-156F0413CA36" typeRef="Any" />
+  </inputData>
+  <inputData name="SignatureShipper" id="_4208769D-C431-4126-BA9B-70C8FC55F450">
+    <variable name="SignatureShipper" id="_90AFC7C9-C068-414F-B93B-F4885F281449" typeRef="string" />
+  </inputData>
+  <inputData name="Attributes" id="_BD728179-4F91-4C86-BBDE-E45444FA47DD">
+    <variable name="Attributes" id="_FD8FD5D9-6F12-44BA-9549-CF8DE40B784B" typeRef="Any" />
+  </inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_7EA36042-8D31-4CA7-A494-CCF94D6A9E29" name="Signature Service DRD" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_C4F26A18-5B15-46D5-8295-E5D10FDFCF3F">
+            <kie:width>60</kie:width>
+            <kie:width>217</kie:width>
+            <kie:width>249</kie:width>
+            <kie:width>460</kie:width>
+            <kie:width>215</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>454</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="_C0DED819-DF4A-4749-94DC-05F02A70C050" dmnElementRef="DE_SignatureService_SignatureReason_DMN" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="560" y="200" width="180" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_7A62BCAE-DF91-4B3B-A07A-03F1FC42DB11" dmnElementRef="_946B4FAA-EEEA-42A2-8754-A1022CC4E2D8" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="480" y="440" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_F5452444-CEAB-4183-9ACE-6025400BA154" dmnElementRef="_A5ED97D3-FEDB-4222-9BEE-9349B6E4D405" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="660" y="440" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_44DE9F66-E77D-4A73-9675-BA09C93E9C89" dmnElementRef="_4208769D-C431-4126-BA9B-70C8FC55F450" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="300" y="440" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_3E6E974A-8825-49B7-A24E-C753B794602B" dmnElementRef="_BD728179-4F91-4C86-BBDE-E45444FA47DD" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="840" y="440" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_955C3D97-122B-40AA-BB16-C4227FD747B3" dmnElementRef="_4B106E2D-15B8-4CD2-BE29-AF3F419912D6" sourceElement="_3E6E974A-8825-49B7-A24E-C753B794602B" targetElement="_C0DED819-DF4A-4749-94DC-05F02A70C050">
+        <di:waypoint x="920" y="440" />
+        <di:waypoint x="650" y="280" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_99DFAFC6-D72B-452B-8591-9E617A519D2F" dmnElementRef="_3CDDFCDC-F991-4ADE-B9FA-EF7646B95377" sourceElement="_F5452444-CEAB-4183-9ACE-6025400BA154" targetElement="_C0DED819-DF4A-4749-94DC-05F02A70C050">
+        <di:waypoint x="740" y="440" />
+        <di:waypoint x="650" y="280" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_88B28865-DC0B-42B8-8C68-FABA8C08A5FE" dmnElementRef="_1F9CDADD-63AD-453A-B07B-A218B1B621C4" sourceElement="_7A62BCAE-DF91-4B3B-A07A-03F1FC42DB11" targetElement="_C0DED819-DF4A-4749-94DC-05F02A70C050">
+        <di:waypoint x="560" y="440" />
+        <di:waypoint x="650" y="280" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_2ED4F4DB-BA00-4083-B95F-A47AA72B9364" dmnElementRef="_3D2B6EB7-540D-4EE8-AB38-D359B55D294E" sourceElement="_44DE9F66-E77D-4A73-9675-BA09C93E9C89" targetElement="_C0DED819-DF4A-4749-94DC-05F02A70C050">
+        <di:waypoint x="380" y="440" />
+        <di:waypoint x="650" y="280" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
