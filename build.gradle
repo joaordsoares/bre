@@ -20,6 +20,13 @@ repositories {
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webservices'
+
+	implementation 'org.kie:kie-ci:10.1.0'
+	implementation 'org.kie:kie-dmn-core:10.1.0'
+	implementation 'org.kie:kie-api:10.1.0'
+	implementation 'org.kie:kie-internal:10.1.0'
+	implementation 'org.drools:drools-xml-support:10.1.0'
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-webservices-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
